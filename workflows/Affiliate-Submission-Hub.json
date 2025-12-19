@@ -1,0 +1,634 @@
+{
+  "name": "Affiliate-Submission-Hub-Form-to-Sheets-Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "C0A2JFJ3L3Z",
+          "mode": "id"
+        },
+        "messageType": "block",
+        "blocksUi": "={{ $json }}",
+        "text": "=",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1184,
+        -32
+      ],
+      "id": "24150f37-a6ce-42b2-b134-b68387218a53",
+      "name": "Send Lead Notification",
+      "webhookId": "299d4908-86a6-471c-8672-d59539daba69",
+      "credentials": {
+        "slackApi": {
+          "id": "2aPHREz53ELRUeUD",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formId": "ODajpY"
+      },
+      "type": "n8n-nodes-tallyforms.tallyTrigger",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        -32
+      ],
+      "id": "508dbddc-a251-4a1e-9048-7bc3ed5451c5",
+      "name": "Submission Trigger",
+      "webhookId": "5af41080-851b-4288-a2ef-c60ef0d2e6b1",
+      "credentials": {
+        "tallyApi": {
+          "id": "eyI8UquO5XWMQ4Ei",
+          "name": "Tally account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $('Create Affiliate Sheet').item.json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $('Create Affiliate Sheet').item.json.sheets[0].properties.sheetId }}",
+          "mode": "id"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submission Date",
+              "displayName": "Submission Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Submission Time",
+              "displayName": "Submission Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        64
+      ],
+      "id": "a8222f5f-7529-42db-b053-b728e256a49b",
+      "name": "Append Data (New Sheet)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "K1WWbUvfxzZl9jov",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "={{ $json.name }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Name": "={{ $('Extract Form Fields').item.json.Name }}",
+            "Email Address": "={{ $('Extract Form Fields').item.json[\"Email Address\"] }}",
+            "Phone Number": "={{ $('Extract Form Fields').item.json[\"Phone Number\"] }}",
+            "Submission Date": "={{ $('Extract Form Fields').item.json[\"Submission Date\"] }}",
+            "Submission Time": "={{ $('Extract Form Fields').item.json[\"Submission Time\"] }}"
+          },
+          "matchingColumns": [
+            "id"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Email Address",
+              "displayName": "Email Address",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Phone Number",
+              "displayName": "Phone Number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submission Date",
+              "displayName": "Submission Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Submission Time",
+              "displayName": "Submission Time",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "id",
+              "displayName": "id",
+              "required": false,
+              "defaultMatch": true,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        736,
+        -128
+      ],
+      "id": "487993ac-9c89-4a71-bedb-c44b0665c516",
+      "name": "Append Data (Existing Sheet)",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "K1WWbUvfxzZl9jov",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fe3f23e0-2fa7-4324-beea-82ac185da369",
+              "name": "Name",
+              "value": "={{ $json.question_W54VPJ.trim().replace(/\\s+/g, ' ').replace(/\\b\\w/g, c => c.toUpperCase()) }}",
+              "type": "string"
+            },
+            {
+              "id": "a1cb654f-d206-4ae8-ba84-351cbfd99fd5",
+              "name": "Email Address",
+              "value": "={{ $json.question_aYWq09.toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "5e056aba-3a04-4dd1-9b77-597079ad1b88",
+              "name": "Phone Number",
+              "value": "={{ $json.question_62qERe }}",
+              "type": "string"
+            },
+            {
+              "id": "5cd3cbbb-017b-4505-9d28-a8dc00d39c1a",
+              "name": "Affiliation Code",
+              "value": "={{ $json.question_72QroL.replace(/\\s+/g, '').toLowerCase() }}",
+              "type": "string"
+            },
+            {
+              "id": "5a195b3c-1cf7-4c4c-8663-d14de0370438",
+              "name": "Submission Date",
+              "value": "={{ $json.createdAt.toDateTime().format('MM/dd/yyyy') }}",
+              "type": "string"
+            },
+            {
+              "id": "864adc87-ed5a-48b5-a6e0-0f0f6b402521",
+              "name": "Submission Time",
+              "value": "={{ $json.createdAt.toDateTime().format('HH:mm') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -608,
+        -32
+      ],
+      "id": "ea09e9e1-9c11-4fbf-8e88-dc43cf90785d",
+      "name": "Extract Form Fields"
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $json[\"Affiliation Code\"]+\"_Submissions\" }}",
+        "returnAll": true,
+        "filter": {
+          "driveId": {
+            "__rl": true,
+            "value": "My Drive",
+            "mode": "list",
+            "cachedResultName": "My Drive",
+            "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+          },
+          "folderId": {
+            "__rl": true,
+            "value": "1H5x2r0sV0xJGbaZXW-lDjZTUmiZtefv0",
+            "mode": "list",
+            "cachedResultName": "Affiliate_Submissions",
+            "cachedResultUrl": "https://drive.google.com/drive/folders/1H5x2r0sV0xJGbaZXW-lDjZTUmiZtefv0"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {
+          "fields": [
+            "name",
+            "id"
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -384,
+        -32
+      ],
+      "id": "6a75e48c-c5d0-43e0-b0db-69bac678adb0",
+      "name": "Find Affiliate Sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "yjU8C9q58765UKv7",
+          "name": "Google Drive Account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "4b4796c3-f397-4668-87ad-070e2eb002dd",
+              "leftValue": "={{ $json.keys() }}",
+              "rightValue": "name",
+              "operator": {
+                "type": "array",
+                "operation": "contains",
+                "rightType": "any"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -160,
+        -32
+      ],
+      "id": "ec92c2ad-f863-41d4-a5e9-321c37a63679",
+      "name": "Sheet Exists?"
+    },
+    {
+      "parameters": {
+        "resource": "spreadsheet",
+        "title": "={{ $('Extract Form Fields').item.json[\"Affiliation Code\"]+\"_Submissions\" }}",
+        "sheetsUi": {
+          "sheetValues": [
+            {
+              "title": "={{ $('Extract Form Fields').item.json[\"Affiliation Code\"]+\"_Submissions\" }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        64
+      ],
+      "id": "88049984-cdfe-40e0-bda8-575405d275d6",
+      "name": "Create Affiliate Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "K1WWbUvfxzZl9jov",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{\n  json: {\n    \"Name\": $('Extract Form Fields').first().json.Name,\n    \"Email Address\": $('Extract Form Fields').first().json[\"Email Address\"],\n    \"Phone Number\": $('Extract Form Fields').first().json[\"Phone Number\"],\n    \"Submission Date\": $('Extract Form Fields').first().json[\"Submission Date\"],\n    \"Submission Time\": $('Extract Form Fields').first().json[\"Submission Time\"]\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        512,
+        64
+      ],
+      "id": "74bbe628-29f5-4758-a85b-49a5ae34bb80",
+      "name": "Format Row Data"
+    },
+    {
+      "parameters": {
+        "jsCode": "const blocks = [\n  {\n    \"type\": \"header\",\n    \"text\": {\n        \"type\": \"plain_text\",\n        \"text\": \"🎉 New Lead Received!\",\n        \"emoji\": true\n    }\n  },\n  {\n    \"type\": \"section\",\n    \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": `*👤 Name:* ${ $input.first().json.Name }`\n    }\n  },\n  {\n    \"type\": \"section\",\n    \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": `*📧 Email Address:* ${ $input.first().json[\"Email Address\"] }`\n    }\n  }\n];\n\nconst phone_number = $input.first().json[\"Phone Number\"];\n\nif ( phone_number !== \"\") {\n   blocks.push({\n      \"type\": \"section\",\n      \"text\": {\n          \"type\": \"mrkdwn\",\n          \"text\": `*📞 Phone Number:* ${ phone_number }`\n      }\n    }\n  ); \n}\n\nblocks.push({\n    \"type\": \"section\",\n    \"text\": {\n        \"type\": \"mrkdwn\",\n        \"text\": `_Affilated from *${ $('Extract Form Fields').first().json[\"Affiliation Code\"] }*_`\n    }\n  }\n);\n\nreturn {\n  \"json\": {\n      \"blocks\": blocks\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        -32
+      ],
+      "id": "b7da68d6-7f5c-429f-bb21-61e84b18dda1",
+      "name": "Build Slack Message"
+    },
+    {
+      "parameters": {
+        "operation": "move",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.spreadsheetId }}",
+          "mode": "id"
+        },
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1H5x2r0sV0xJGbaZXW-lDjZTUmiZtefv0",
+          "mode": "list",
+          "cachedResultName": "Affiliate_Submissions",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1H5x2r0sV0xJGbaZXW-lDjZTUmiZtefv0"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        288,
+        64
+      ],
+      "id": "b3f6b059-75a8-483d-abda-6f32b65ed6f8",
+      "name": "Move to Target Folder",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "yjU8C9q58765UKv7",
+          "name": "Google Drive Account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Submission Trigger": [
+      {
+        "json": {
+          "id": "RGQqpBd",
+          "formId": "ODajpY",
+          "formName": "Affiliate Submission Hub",
+          "respondentId": "E4gdXr",
+          "createdAt": "2025-12-19T08:10:56.000Z",
+          "question_W54VPJ": "John Doe",
+          "question_aYWq09": "johndoe@example.com",
+          "question_62qERe": "+12345678900",
+          "question_72QroL": "Beast2025"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Send Lead Notification": {
+      "main": [
+        []
+      ]
+    },
+    "Submission Trigger": {
+      "main": [
+        [
+          {
+            "node": "Extract Form Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Data (New Sheet)": {
+      "main": [
+        [
+          {
+            "node": "Build Slack Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append Data (Existing Sheet)": {
+      "main": [
+        [
+          {
+            "node": "Build Slack Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract Form Fields": {
+      "main": [
+        [
+          {
+            "node": "Find Affiliate Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Affiliate Sheet": {
+      "main": [
+        [
+          {
+            "node": "Sheet Exists?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sheet Exists?": {
+      "main": [
+        [
+          {
+            "node": "Append Data (Existing Sheet)",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Create Affiliate Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create Affiliate Sheet": {
+      "main": [
+        [
+          {
+            "node": "Move to Target Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Row Data": {
+      "main": [
+        [
+          {
+            "node": "Append Data (New Sheet)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Slack Message": {
+      "main": [
+        [
+          {
+            "node": "Send Lead Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Move to Target Folder": {
+      "main": [
+        [
+          {
+            "node": "Format Row Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false,
+    "errorWorkflow": "7q1KHEDNV6ccEMzy"
+  },
+  "versionId": "03761a19-5db9-4445-a25a-abb3f862b411",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "66a041051d612a2f62be71cdc957311b82354aea950beea6d304936e84f6e46f"
+  },
+  "id": "nDzGeSLHW53mm940",
+  "tags": []
+}
